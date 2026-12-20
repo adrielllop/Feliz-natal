@@ -37,3 +37,5 @@ Observação sobre a senha: este é um site estático, e a validação acontece 
 Redesign v3: sem emojis, seções "Como funciona" e "Significados" com figuras animadas, árvore e Papai Noel em movimento, contador de presentes e confete. A senha e a música continuam iguais.
 
 v4: a árvore do hero e as figuras agora são imagens reais (arvore-natal.png e recortes), sem desenhos vetoriais ilustrativos.
+
+v5: seção "Nossas recordações" com 11 fotos em varal animado e visualizador ampliado (setas, teclado e deslize no celular).

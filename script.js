@@ -369,3 +369,23 @@ if (!passwordGate) {
     }
   }));
 })();
+
+// v5: varal de recordações com visualizador
+(() => {
+  const items = [...document.querySelectorAll(".polaroid button")], lb = document.getElementById("lightbox");
+  if (!items.length || !lb) return;
+  const im = lb.querySelector("img"), cap = lb.querySelector("figcaption"), ct = document.getElementById("lbCount");
+  let cur = 0, sx = 0;
+  const show = (i) => { cur = (i + items.length) % items.length; const b = items[cur]; im.src = b.dataset.full; im.alt = b.querySelector("img").alt; cap.textContent = b.dataset.cap; ct.textContent = `${cur + 1} de ${items.length}`; };
+  const shut = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); im.removeAttribute("src"); };
+  items.forEach((b, i) => b.addEventListener("click", () => { show(i); lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); lb.querySelector(".lb-close").focus(); }));
+  lb.querySelector(".lb-prev").onclick = () => show(cur - 1);
+  lb.querySelector(".lb-next").onclick = () => show(cur + 1);
+  lb.querySelector(".lb-close").onclick = shut;
+  lb.addEventListener("click", (e) => { if (e.target === lb) shut(); });
+  document.addEventListener("keydown", (e) => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") shut(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+  lb.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", (e) => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
+  const rail = document.getElementById("photoLine");
+  document.querySelectorAll(".rail-btn").forEach((b) => b.addEventListener("click", () => rail.scrollBy({ left: b.dataset.dir * 300, behavior: "smooth" })));
+})();
