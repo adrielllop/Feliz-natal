@@ -11,16 +11,17 @@ const percent=document.getElementById("percent");
 const santa=document.getElementById("santaRunner");
 const santaFrame = document.getElementById("santaFrame");
 const runningFrames = [
-  "papai-noel-01.png",
-  "papai-noel-02.png",
-  "papai-noel-03.png",
-  "papai-noel-04.png"
+  "papai-noel-01.webp",
+  "papai-noel-02.webp",
+  "papai-noel-03.webp",
+  "papai-noel-04.webp"
 ];
 let runningFrameIndex = 0;
 // Pré-carrega os quatro desenhos para a corrida ficar contínua, sem quadros brancos.
 runningFrames.forEach((src) => { const frameImage = new Image(); frameImage.src = src; });
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   window.setInterval(() => {
+    if (loader.classList.contains("done")) return;
     runningFrameIndex = (runningFrameIndex + 1) % runningFrames.length;
     santaFrame.src = runningFrames[runningFrameIndex];
   }, 120);
@@ -206,7 +207,7 @@ if (!passwordGate) {
   let nextLaunch = 0;
 
   function resizeCanvas() {
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    pixelRatio = 1;
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.round(width * pixelRatio);
@@ -230,7 +231,7 @@ if (!passwordGate) {
   }
 
   function burst(rocket) {
-    const count = rocket.style === "chrysanthemum" ? 118 : rocket.style === "star" ? 104 : 82;
+    const count = rocket.style === "chrysanthemum" ? 60 : rocket.style === "star" ? 52 : 42;
     const offset = Math.random() * Math.PI * 2;
     for (let i = 0; i < count; i++) {
       const angle = offset + i / count * Math.PI * 2;
@@ -256,7 +257,7 @@ if (!passwordGate) {
       vx: 0, vy: 0, color: "#fff7e6", alpha: 1, decay: 0.11,
       size: 9, gravity: 0, twinkle: false,
     });
-    if (sparks.length > 780) sparks.splice(0, sparks.length - 780);
+    if (sparks.length > 300) sparks.splice(0, sparks.length - 300);
   }
 
   function drawRocket(rocket) {
@@ -269,7 +270,7 @@ if (!passwordGate) {
       ctx.strokeStyle = rocket.color;
       ctx.lineWidth = 2;
       ctx.shadowColor = rocket.color;
-      ctx.shadowBlur = 13;
+      ctx.shadowBlur = 6;
       ctx.globalAlpha = 0.88;
       ctx.stroke();
       ctx.globalAlpha = 1;
@@ -279,21 +280,22 @@ if (!passwordGate) {
     ctx.arc(rocket.x, rocket.y, 2.1, 0, Math.PI * 2);
     ctx.fillStyle = "#fff8e8";
     ctx.shadowColor = rocket.color;
-    ctx.shadowBlur = 15;
+    ctx.shadowBlur = 6;
     ctx.fill();
     ctx.shadowBlur = 0;
   }
 
   function animate(now) {
     if (reduceMotion.matches) return;
+    if (document.hidden || (lastFrame && now - lastFrame < 24)) { window.requestAnimationFrame(animate); return; }
     const step = Math.min((now - (lastFrame || now)) / 16.67, 2.2);
     lastFrame = now;
     ctx.clearRect(0, 0, width, height);
 
     if (authorized && site.classList.contains("visible") && now >= nextLaunch) {
       launchFirework();
-      if (Math.random() < 0.27) window.setTimeout(launchFirework, 220 + Math.random() * 360);
-      nextLaunch = now + 720 + Math.random() * 600;
+      if (Math.random() < 0.12) window.setTimeout(launchFirework, 220 + Math.random() * 360);
+      nextLaunch = now + 1300 + Math.random() * 1200;
     }
 
     ctx.save();
@@ -327,7 +329,7 @@ if (!passwordGate) {
       ctx.strokeStyle = spark.color;
       ctx.fillStyle = spark.color;
       ctx.shadowColor = spark.color;
-      ctx.shadowBlur = spark.size > 2 ? 10 : 6;
+      ctx.shadowBlur = 0;
       ctx.lineWidth = Math.max(0.6, spark.size * 0.55);
       ctx.beginPath();
       ctx.moveTo(spark.previousX, spark.previousY);
@@ -352,7 +354,7 @@ if (!passwordGate) {
 (() => {
   const hs = document.getElementById("heroSanta");
   if (hs && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let f = 0; setInterval(() => { f = (f + 1) % 4; hs.src = runningFrames[f]; }, 120);
+    let f = 0; let vis = true; new IntersectionObserver((e) => { vis = e[0].isIntersecting; }).observe(hs); setInterval(() => { if (!vis || document.hidden) return; f = (f + 1) % 4; hs.src = runningFrames[f]; }, 140);
   }
   const boxes = [...document.querySelectorAll(".gift-box")];
   const count = document.getElementById("giftCount"), fin = document.getElementById("giftFinal");
@@ -389,3 +391,6 @@ if (!passwordGate) {
   const rail = document.getElementById("photoLine");
   document.querySelectorAll(".rail-btn").forEach((b) => b.addEventListener("click", () => rail.scrollBy({ left: b.dataset.dir * 300, behavior: "smooth" })));
 })();
+
+// Desempenho: o varal só anima enquanto aparece na tela
+(() => { const r = document.getElementById("photoLine"); if (r) new IntersectionObserver((e) => r.classList.toggle("live", e[0].isIntersecting), { rootMargin: "120px" }).observe(r); })();

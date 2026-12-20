@@ -39,3 +39,5 @@ Redesign v3: sem emojis, seções "Como funciona" e "Significados" com figuras a
 v4: a árvore do hero e as figuras agora são imagens reais (arvore-natal.png e recortes), sem desenhos vetoriais ilustrativos.
 
 v5: seção "Nossas recordações" com 11 fotos em varal animado e visualizador ampliado (setas, teclado e deslize no celular).
+
+v6: otimização de desempenho. Imagens convertidas para WebP (árvore, Papai Noel e tela de senha), fotos menores, fogos mais leves, sem desfoque em tempo real e animações pausadas fora da tela. Arquivos: arvore-natal.webp, papai-noel-01..04.webp, tela-senha-natal.webp.

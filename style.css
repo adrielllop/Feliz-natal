@@ -267,3 +267,25 @@ footer{font-size:13px;letter-spacing:.04em}
 .lb-prev:after{transform:translate(-30%,-50%) rotate(-135deg)}.lb-next:after{transform:translate(-70%,-50%) rotate(45deg)}
 @media(max-width:560px){.polaroid{width:200px}.polaroid figcaption{font-size:24px}.lb-prev,.lb-next{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.polaroid{animation:none}}
+
+/* v6: desempenho (menos repintura, sem blur em tempo real) */
+.nav,.gift-message,.music-toggle,.step,.final-wish button{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nav{background:#3b0408f2}.gift-message{background:#5d030acc}
+.site{background-attachment:scroll}
+.fireworks-canvas{mix-blend-mode:normal}
+.snow-overlay{inset:auto;top:-460px;left:0;right:0;bottom:0;animation:snowfall2 18s linear infinite;will-change:transform}
+@keyframes snowfall2{to{transform:translateY(460px)}}
+.tree-wrap{filter:none;will-change:transform}
+.tree-img{animation:none}
+.tree-wrap:after{content:"";position:absolute;inset:6% 4% 4%;background:radial-gradient(circle at 50% 45%,#ffd36b66,transparent 62%);pointer-events:none;animation:halo 3s ease-in-out infinite alternate}
+@keyframes halo{from{opacity:.2}to{opacity:1}}
+.spk:nth-of-type(n+9){display:none}
+.hero-santa img{filter:none}
+.fig .pulse{animation:glowp2 2.4s ease-in-out infinite}
+@keyframes glowp2{50%{transform:scale(1.07)}}
+.rail-in:before{filter:none}
+.polaroid{box-shadow:0 10px 18px #26000088;will-change:transform;animation-play-state:paused}
+.rail.live .polaroid{animation-play-state:running}
+.rail.live .polaroid:hover,.rail.live .polaroid:focus-within{animation-play-state:paused}
+#significado,.memories,.letter-section,.final-wish{content-visibility:auto;contain-intrinsic-size:auto 700px}
+@media(prefers-reduced-motion:reduce){.tree-wrap:after,.snow-overlay{animation:none}}
