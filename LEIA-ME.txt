@@ -1,21 +1,39 @@
 SITE ESPECIAL DE NATAL — NISLENE
 
 Atualizações:
-- Fundo vermelho natalino com neve e estrelas.
-- Papai Noel vetorial desenhado por código, animado correndo na barra de carregamento.
-- Três presentes interativos na página: toque em cada um para revelar uma mensagem carinhosa.
-- Carta especial para sua mãe e botão com mais uma surpresa.
+- Tela inicial natalina com a arte enviada, campo de senha e botão Entrar.
+- Código de acesso: 1983. Senhas incorretas mostram “Senha incorreta” e não liberam o conteúdo.
+- O site e os controles de áudio permanecem bloqueados até o código correto.
+- A música Jingle Bells só começa depois da senha correta. O botão de música permite pausar ou tocar novamente.
+- Alguns navegadores Android bloqueiam o início automático com som. Se isso acontecer, toque em “Tocar música”.
+- Papai Noel realista com ciclo de corrida em quatro quadros durante a abertura do site.
+- Três presentes interativos com mensagens, carta especial, neve e botão surpresa.
+- Fogos sobem e explodem repetidamente em desenhos diferentes, em vermelho, laranja e dourado.
+- O título “Feliz Natal, mamãe” foi ajustado para não cortar as letras em telas pequenas.
+- Os efeitos respeitam a configuração de movimento reduzido do aparelho.
 
 Como abrir:
-1. Extraia o ZIP.
-2. Mantenha todos os arquivos juntos na mesma pasta.
-3. Abra index.html no navegador.
+1. Extraia o ZIP mantendo todos os arquivos juntos na mesma pasta.
+2. Abra index.html em um navegador moderno.
+3. Digite 1983 e toque em Entrar; a tela de carregamento aparecerá antes de abrir o site.
 
-Arquivos na raiz, sem subpastas:
+Arquivos incluídos na raiz:
 - index.html
 - style.css
 - script.js
+- tela-senha-natal.png
 - fundo-natal.jpg
+- musica.mp3
+- papai-noel-01.png
+- papai-noel-02.png
+- papai-noel-03.png
+- papai-noel-04.png
 - LEIA-ME.txt
 
-A fonte decorativa usa Google Fonts; precisa de internet para carregar as fontes.
+As fontes decorativas são carregadas pelo Google Fonts quando há conexão com a internet.
+
+Observação sobre a senha: este é um site estático, e a validação acontece no navegador. Ela funciona como uma barreira simples de entrada, mas não é autenticação segura; alguém que inspecione os arquivos do site poderá descobrir o código.
+
+Redesign v3: sem emojis, seções "Como funciona" e "Significados" com figuras animadas, árvore e Papai Noel em movimento, contador de presentes e confete. A senha e a música continuam iguais.
+
+v4: a árvore do hero e as figuras agora são imagens reais (arvore-natal.png e recortes), sem desenhos vetoriais ilustrativos.

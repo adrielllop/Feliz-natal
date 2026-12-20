@@ -57,7 +57,7 @@ footer{position:relative;z-index:1;border-top:1px solid #ffe1a033;padding:27px 1
 .modal{position:fixed;inset:0;z-index:20;background:#270003dd;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.35s}.modal.open{opacity:1;visibility:visible}
 .modal-card{position:relative;width:min(430px,100%);padding:48px 32px;text-align:center;background:linear-gradient(145deg,#fff9ed,#efdfc4);color:#4c3a26;border:1px solid #d5b66e;box-shadow:0 20px 90px #210000aa}
 .modal-x{position:absolute;right:15px;top:10px;border:0;background:none;color:#755b35;font-size:28px;cursor:pointer}.modal-star{font-size:34px;color:#ad8b4b}.modal-card h3{font:47px "Great Vibes",cursive;color:#a3323b;margin:14px 0}.modal-card p{font:400 19px/1.7 "Cormorant Garamond",serif}.heart{font-size:31px;color:#a3323b;margin:15px}.modal-card button:last-child{border:0;background:#8d1117;color:#fff0d1;padding:13px 25px;font:600 9px Montserrat;letter-spacing:2px;cursor:pointer}
-@media(max-width:650px){.nav{height:65px;padding:0 6vw}.brand{font-size:8px;letter-spacing:2px}.nav-date{font-size:8px}.hero{min-height:610px;padding-top:88px}.eyebrow{font-size:7px;letter-spacing:1.7px;gap:8px}.eyebrow span{width:17px}h1{font-size:clamp(76px,19vw,112px)}.name{font-size:16px;letter-spacing:7px}.hero-subtitle{font-size:20px}.scroll-link{margin-top:52px}.letter-section{padding-bottom:75px}.letter-card{padding:44px 25px 38px}.letter-card p{font-size:17px;line-height:1.65}.bottom-note{font-size:6px;letter-spacing:1px}.final-wish{padding-bottom:75px}.final-wish p{font-size:19px}footer{font-size:6px;letter-spacing:1px;gap:9px}}
+@media(max-width:650px){.nav{height:65px;padding:0 6vw}.brand{font-size:8px;letter-spacing:2px}.nav-date{font-size:8px}.hero{min-height:610px;padding-top:88px}.eyebrow{font-size:7px;letter-spacing:1.7px;gap:8px}.eyebrow span{width:17px}h1{font-size:clamp(48px,15vw,95px)}.name{font-size:16px;letter-spacing:7px}.hero-subtitle{font-size:20px}.scroll-link{margin-top:52px}.letter-section{padding-bottom:75px}.letter-card{padding:44px 25px 38px}.letter-card p{font-size:17px;line-height:1.65}.bottom-note{font-size:6px;letter-spacing:1px}.final-wish{padding-bottom:75px}.final-wish p{font-size:19px}footer{font-size:6px;letter-spacing:1px;gap:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
 /* Camada extra de decoração natalina */
@@ -89,3 +89,151 @@ footer{position:relative;z-index:1;border-top:1px solid #ffe1a033;padding:27px 1
 .garland{margin:55px auto 0;color:#ffe3a5;letter-spacing:9px;font-size:20px;opacity:.75;text-shadow:0 0 15px #fff0a0}
 .garland span{font-size:13px}
 @media(max-width:600px){.holiday-ribbon{font-size:7px;letter-spacing:1.3px}.gifts-section{padding:15px 18px 75px}.gifts-heading p{font-size:16px}.gift-grid{gap:37px 28px;margin-top:52px}.gift-box{width:125px;height:105px}.gift-label{top:41px;font-size:24px}.gift-message{font-size:17px;padding:16px}.garland{letter-spacing:5px;margin-top:40px}}
+
+
+/* Refinamento visual, leitura e controle da trilha */
+:root{--gold:#f5d991;--cream:#fff8ed}
+body{background:#480006}
+.site{background:radial-gradient(ellipse at 50% 0%,#a3262a44,transparent 40%),linear-gradient(180deg,#3b0005d9 0%,#77070de8 37%,#a70a10ed 72%,#78050c 100%),url("fundo-natal.jpg") center top/cover fixed}
+.nav{border-bottom-color:#f8dfaa55;background:linear-gradient(90deg,#35000499,#56040a70,#35000499);backdrop-filter:blur(9px)}
+.brand{display:flex;align-items:center}.brand span{filter:drop-shadow(0 0 7px #ffdf94)}
+.holiday-ribbon{backdrop-filter:blur(8px);text-shadow:0 0 12px #ffdda055}
+.hero{min-height:660px}
+.star-mark{filter:drop-shadow(0 0 10px #ffe9ae);animation:starGlow 3.5s ease-in-out infinite}
+@keyframes starGlow{50%{transform:scale(1.12);opacity:.8}}
+.hero-subtitle{max-width:500px}
+.letter-card{background:linear-gradient(145deg,#fffaf0,#f4e5cf 62%,#ecdbbf);box-shadow:0 30px 90px #26000499,0 2px 22px #ffdc7c20;border-color:#edd49e}
+.gift-box{box-shadow:0 17px 30px #26000466,inset 0 1px 1px #ffffff66}
+.gift-box.opened .gift-lid{transform:translateY(-15px) rotate(-8deg);transition:transform .35s ease}
+.gift-box .gift-lid{transition:transform .35s ease}
+.gift-message{backdrop-filter:blur(8px);border-radius:5px;box-shadow:0 14px 40px #29000666,inset 0 1px #ffffff18}
+.final-wish button,.modal-card button:last-child{border-radius:3px}
+.loader-note{line-height:1.9}
+.music-note{font-size:10px;opacity:.86}
+.music-toggle{position:fixed;z-index:60;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;border:1px solid #f5d991aa;border-radius:999px;padding:11px 17px;background:linear-gradient(135deg,#4a050cF2,#77121aF2);color:#fff2d3;font:600 10px Montserrat,Arial,sans-serif;letter-spacing:1px;box-shadow:0 8px 28px #1e000099;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;backdrop-filter:blur(8px)}
+.music-toggle:hover{transform:translateY(-3px);box-shadow:0 12px 32px #1e0000bb;background:linear-gradient(135deg,#70121a,#a62229)}
+.music-toggle:focus-visible{outline:2px solid #fff2d3;outline-offset:4px}
+.music-icon{color:#ffe5a4;font-size:18px;line-height:1}
+.music-toggle.is-playing .music-icon{animation:musicPulse 1s ease-in-out infinite alternate}
+@keyframes musicPulse{to{transform:scale(1.2);text-shadow:0 0 12px #ffdc7b}}
+@media(max-width:600px){.music-toggle{right:13px;bottom:13px;padding:11px 14px}.hero{min-height:620px}}
+@media(prefers-reduced-motion:reduce){.star-mark,.music-toggle.is-playing .music-icon{animation:none}}
+
+/* Personagem fotorealista recortado em PNG transparente e animado sobre a trilha */
+.santa-runner{width:76px;height:114px;top:3px;filter:drop-shadow(0 8px 8px #22000088);animation:santaRide .34s ease-in-out infinite alternate}
+.santa-real{display:block;width:76px;height:114px;object-fit:contain;overflow:visible}
+@keyframes santaRide{from{transform:translateX(-50%) translateY(2px) rotate(-2deg)}to{transform:translateX(-50%) translateY(-4px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.santa-runner{animation:none}}
+@media(max-width:600px){.santa-runner{width:72px;height:108px;top:4px}.santa-real{width:72px;height:108px}}
+
+
+/* A escrita é desenhada pelos próprios fogos, alinhada ao título responsivo. */
+.holiday-ribbon{overflow:visible;position:relative;padding-top:15px;box-shadow:0 5px 24px #24000422}
+.holiday-ribbon:before{content:"";position:absolute;top:0;left:0;right:0;height:11px;pointer-events:none;background:radial-gradient(circle at 12px 5px,#fff0bd 0 1.6px,transparent 3px) 0 0/42px 11px repeat-x,radial-gradient(circle at 33px 5px,#bfdf9b 0 1.7px,transparent 3px) 0 0/42px 11px repeat-x,linear-gradient(174deg,transparent 44%,#bda46b 47% 50%,transparent 54%) 0 0/100% 11px no-repeat;filter:drop-shadow(0 0 5px #ffe5a6);animation:garlandGlow 2.6s ease-in-out infinite alternate}
+@keyframes garlandGlow{to{opacity:.68;filter:drop-shadow(0 0 9px #ffe5a6)}}
+
+/* Fogos repetidos ao fundo; título responsivo com margem segura para não cortar letras. */
+.fireworks-canvas{position:fixed;inset:0;z-index:1;display:block;width:100vw;height:100vh;pointer-events:none;mix-blend-mode:screen}
+h1{position:relative;width:100%;max-width:1000px;padding:0 14px;font-size:clamp(58px,10.2vw,128px);line-height:.9;overflow:visible}
+h1 em{font-size:1.15em}
+@media(max-width:650px){h1{font-size:clamp(44px,14.5vw,78px);line-height:.92;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.fireworks-canvas{display:none}}
+
+/* Tela inicial com a arte fornecida e controles funcionais sobrepostos. */
+.password-gate{position:fixed;inset:0;z-index:1000;overflow:hidden;background:#03100c;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
+.password-gate.is-unlocking{opacity:0;visibility:hidden;pointer-events:none}
+.password-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;user-select:none;-webkit-user-drag:none}
+.password-form{position:absolute;inset:0;z-index:1;margin:0}
+.password-input{position:absolute;box-sizing:border-box;border:0;border-radius:999px;background:rgba(5,15,12,.96);color:#fff8e9;font:500 20px/1.1 Montserrat,Arial,sans-serif;letter-spacing:.02em;padding:0 20px;outline:none;caret-color:#ffd268;box-shadow:inset 0 1px 4px #0008}
+.password-input::placeholder{color:rgba(255,248,233,.78);opacity:1}
+.password-input:focus-visible{outline:2px solid #ffcf66;outline-offset:2px;box-shadow:0 0 16px #ff9d32aa,inset 0 1px 4px #0008}
+.password-submit{position:absolute;box-sizing:border-box;border:0;border-radius:999px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.password-submit:focus-visible{outline:3px solid #fff1cc;outline-offset:4px;box-shadow:0 0 18px #ff8f28}
+.password-error{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;margin:0;padding:2px 12px;border:1px solid #ffb36c;border-radius:999px;background:rgba(38,8,5,.95);color:#fff0d7;font:700 15px/1.2 Montserrat,Arial,sans-serif;text-align:center;text-shadow:0 0 9px #ff582e;box-shadow:0 0 13px #ff633c88}
+.password-error[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-aspect-ratio:941/1672){.password-art{object-fit:contain;object-position:center center}}
+
+/* v3: redesign sem emojis, com figuras animadas e seções explicativas */
+html{scroll-padding-top:84px}
+.site{overflow:clip}
+.loader-kicker{font-size:14px;letter-spacing:.05em;color:#ffe8bd}
+.nav{position:sticky;top:0;z-index:30}
+.brand{font-size:14px;letter-spacing:.06em;gap:9px}.brand svg{width:18px;height:18px;fill:var(--gold);filter:drop-shadow(0 0 6px #ffdf94)}
+.nav nav{display:flex;gap:26px}.nav nav a{color:#ffe9c9;text-decoration:none;font-size:14px}.nav nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:650px){.nav nav{display:none}.brand{font-size:13px}}
+.hero{min-height:0;padding:70px 20px 30px}
+.kicker{margin:0;font-size:14px;letter-spacing:.04em;color:#ffe5b1}
+.name{font-size:clamp(22px,3vw,30px);letter-spacing:.35em}
+.hero-subtitle{font-size:clamp(20px,2.6vw,26px)}
+.scene{position:relative;width:min(560px,100%);height:360px;margin-top:26px}
+.tree{position:absolute;left:50%;bottom:30px;width:250px;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 12px 18px #26000099)}
+.sway{transform-origin:50% 100%;transform-box:fill-box;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.lt{animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1;filter:drop-shadow(0 0 5px currentColor)}}
+.tstar,.fig .tstar{transform-box:fill-box;transform-origin:center;animation:sp 2.8s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffd36b)}
+@keyframes sp{50%{transform:scale(1.22) rotate(14deg)}}
+.garl{animation:gl 3s linear infinite}@keyframes gl{to{stroke-dashoffset:-27}}
+.ground{position:absolute;left:-12%;right:-12%;bottom:0;height:70px;border-radius:50% 50% 0 0;background:linear-gradient(#fff6e6,#f0dcc0)}
+.hero-santa{position:absolute;bottom:22px;left:0;width:78px;animation:dash 13s linear infinite}
+.hero-santa img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 6px #22000088)}
+@keyframes dash{from{transform:translateX(-110px)}to{transform:translateX(min(560px,100vw))}}
+.scroll-link{font-size:13px;letter-spacing:.03em;margin-top:34px}
+.sec{position:relative;z-index:2;max-width:960px;margin:0 auto;padding:80px 22px 20px;text-align:center}
+.sec h2,.gifts-heading h2{font:500 clamp(34px,5.5vw,54px)/1.1 "Cormorant Garamond",serif;margin:0 0 14px;color:#fff7e8;text-shadow:0 3px 18px #560000}
+.sec h2 em,.gifts-heading h2 em{font:1.12em "Great Vibes",cursive;color:var(--gold)}
+.lead{font:400 20px/1.6 "Cormorant Garamond",serif;max-width:560px;margin:0 auto 42px;color:#ffe9d6}
+.steps{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));text-align:left;counter-reset:s}
+.step{padding:24px 22px 28px;border-top:2px solid var(--gold);background:linear-gradient(#5d030a99,#3d000355)}
+.step:before{counter-increment:s;content:counter(s);float:right;font:46px/1 "Great Vibes",cursive;color:var(--gold)}
+.step svg{width:44px;height:44px;color:var(--gold);animation:bob 3s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-6px)}}
+.step h3{font:600 25px "Cormorant Garamond",serif;margin:14px 0 8px}.step p{font:400 18px/1.55 "Cormorant Garamond",serif;margin:0;color:#ffe9d6}
+.meaning{display:grid;gap:44px;text-align:left}
+.mrow{display:grid;grid-template-columns:130px 1fr;gap:30px;align-items:center}
+.mrow:nth-child(even){grid-template-columns:1fr 130px}.mrow:nth-child(even) .fig{order:2}
+.fig svg{width:130px;height:130px;overflow:visible}
+.mrow h3{font:600 30px "Cormorant Garamond",serif;margin:0 0 6px;color:var(--gold)}.mrow p{font:400 19px/1.6 "Cormorant Garamond",serif;margin:0;max-width:50ch;color:#ffeedd}
+.lidj{transform-box:fill-box;transform-origin:left bottom;animation:lid 2.6s ease-in-out infinite}
+@keyframes lid{0%,55%,100%{transform:rotate(0)}70%{transform:rotate(-14deg) translateY(-4px)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .5s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px #ffb332)}
+@keyframes fl{to{transform:scale(.88,1.08) rotate(3deg)}}
+@media(max-width:560px){.mrow,.mrow:nth-child(even){grid-template-columns:90px 1fr;gap:18px}.mrow:nth-child(even) .fig{order:0}.fig svg{width:90px;height:90px}.scene{height:320px}.tree{width:210px}}
+.gifts-section{padding-top:80px}
+.gift-bow{animation:wig 2.4s ease-in-out infinite alternate}
+@keyframes wig{from{transform:translateX(-50%) rotate(-5deg)}to{transform:translateX(-50%) rotate(5deg)}}
+.gift-hint{font:600 11px Montserrat;letter-spacing:.03em}
+.count{position:relative;z-index:1;margin:6px 0 0;font:600 14px Montserrat;color:var(--gold)}
+.gift-final{position:relative;z-index:1;max-width:560px;margin:26px auto 0;font:500 22px/1.5 "Cormorant Garamond",serif;color:#fff3d6;padding:18px 22px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.confetti{position:fixed;z-index:70;width:7px;height:11px;pointer-events:none;animation:cf 1.05s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),calc(var(--dy) + 170px)) rotate(540deg);opacity:0}}
+.letter-label,.signature,.bottom-note{font-size:13px;letter-spacing:.04em}.bottom-note{margin-top:28px}
+.letter-card h2{margin-top:14px}
+.final-wish{padding-top:30px}.final-wish button{font-size:14px;letter-spacing:.04em;padding:16px 28px}
+footer{font-size:13px;letter-spacing:.04em}
+.modal-card button:last-child{font-size:13px;letter-spacing:.04em}.heart{display:block;margin:14px auto;animation:bob 1s ease-in-out infinite alternate}
+.music-toggle{font-size:13px;letter-spacing:.03em}
+@media(prefers-reduced-motion:reduce){.hero-santa,.sway,.lt,.tstar,.garl,.lidj,.flame,.step svg,.gift-bow,.heart{animation:none}.hero-santa{left:50%}}
+
+/* v4: imagens reais no lugar dos desenhos */
+.scene{height:560px}
+.ground{height:56px;bottom:0}
+.tree-wrap{position:absolute;left:0;right:0;margin:auto;bottom:14px;width:min(330px,70vw);transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate;filter:drop-shadow(0 14px 18px #26000099)}
+.tree-img{display:block;width:100%;height:auto;animation:breathe 3.2s ease-in-out infinite alternate}
+@keyframes breathe{from{filter:brightness(1)}to{filter:brightness(1.14) saturate(1.1)}}
+.spk{position:absolute;width:22px;height:22px;margin:-11px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0,#ffe9a8 28%,transparent 68%);animation:spk 1.9s ease-in-out infinite}
+@keyframes spk{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.25)}}
+.brand img{width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 0 6px #ffdf94)}
+.step img{width:64px;height:64px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);box-shadow:0 6px 16px #26000088;animation:bob 3s ease-in-out infinite alternate}
+.fig img{display:block;width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);box-shadow:0 10px 26px #26000099,0 0 22px #f5d99155}
+.fig .pulse{animation:glowp 2.4s ease-in-out infinite}
+@keyframes glowp{50%{transform:scale(1.07);box-shadow:0 10px 26px #26000099,0 0 36px #ffd36bcc}}
+.fig .sway2{animation:rock 3.4s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.fig .hop{animation:hop 2.6s ease-in-out infinite}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-12px)}}
+.fig .swing{transform-origin:50% -20%;animation:rock 2.8s ease-in-out infinite alternate}
+.heart{border-radius:50%;object-fit:cover;border:2px solid #b48a4c}
+@media(max-width:560px){.scene{height:470px}.fig img{width:90px;height:90px}}
+@media(prefers-reduced-motion:reduce){.tree-wrap,.tree-img,.spk,.fig img,.step img{animation:none}.spk{opacity:.7}}
